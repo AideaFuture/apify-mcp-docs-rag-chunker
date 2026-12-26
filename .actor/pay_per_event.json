@@ -1,0 +1,18 @@
+[
+  {
+    "actor-start": {
+      "eventTitle": "Actor run start",
+      "eventDescription": "Flat base fee to initialize the zero-browser runtime.",
+      "eventPriceUsd": 0.001,
+      "isPrimaryEvent": false
+    }
+  },
+  {
+    "page-processed": {
+      "eventTitle": "Documentation page converted and chunked",
+      "eventDescription": "Charged once per successfully processed documentation page yielding at least one extractable RAG chunk. Network, timeout, HTTP, SSRF-blocked, and empty-content pages are never charged.",
+      "eventPriceUsd": 0.01,
+      "isPrimaryEvent": true
+    }
+  }
+]
