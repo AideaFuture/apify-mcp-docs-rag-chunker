@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "name": "apify-mcp-docs-rag-chunker",
+  "title": "MCP Docs-to-RAG Clean Markdown & Semantic Chunker",
+  "description": "Zero-browser MCP tool that converts public documentation sites (URL lists, sitemap.xml, RSS/Atom feeds, or raw HTML/Markdown) into clean, code-preserving Markdown and structure-aware RAG chunks with breadcrumb headers, token estimates, overlap windows, and SHA-256 deduplication hashes.",
+  "pricing": {
+    "model": "pay-per-event",
+    "currency": "USD",
+    "events": [
+      { "name": "actor-start", "priceUsd": 0.001 },
+      { "name": "page-processed", "priceUsd": 0.01 }
+    ]
+  },
+  "tools": [
+    {
+      "name": "chunk_docs_for_rag",
+      "description": "Fetch docs from URLs, sitemap.xml, or RSS/Atom feeds (or pass raw HTML/Markdown), strip boilerplate chrome into clean Markdown, and split into code-safe RAG chunks ready for vector DB ingestion.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "urls": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Direct documentation page URLs to fetch and chunk."
+          },
+          "sitemapUrls": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "XML sitemap.xml URLs (supports nested <sitemapindex>)."
+          },
+          "feedUrls": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "RSS 2.0 or Atom feed URLs."
+          },
+          "rawDocuments": {
+            "type": "array",
+            "items": { "type": "object" },
+            "description": "Inline HTML/Markdown documents ({ url, title, format, html|markdown|body }) for zero-network chunking."
+          },
+          "rawHtml": {
+            "type": "string",
+            "description": "Optional single inline HTML document."
+          },
+          "rawMarkdown": {
+            "type": "string",
+            "description": "Optional single inline Markdown document."
+          },
+          "baseUrl": {
+            "type": "string",
+            "description": "Optional base URL when passing rawHtml or rawMarkdown."
+          },
+          "includePrefixes": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Only keep URLs matching one of these URL or path prefixes (e.g. '/docs/')."
+          },
+          "excludePrefixes": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Exclude URLs matching any of these URL or path prefixes."
+          },
+          "allowedDomains": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Optional domain allowlist (e.g. ['docs.example.com'])."
+          },
+          "maxPages": { "type": "integer", "default": 50 },
+          "maxTokens": { "type": "integer", "default": 512 },
+          "overlapTokens": { "type": "integer", "default": 64 },
+          "preserveCodeBlocks": { "type": "boolean", "default": true },
+          "includeBreadcrumbHeader": { "type": "boolean", "default": true },
+          "overlapAcrossHeadings": { "type": "boolean", "default": false },
+          "deduplicateChunks": { "type": "boolean", "default": true },
+          "includeImages": { "type": "boolean", "default": false },
+          "outputMode": {
+            "type": "string",
+            "enum": ["chunks", "pages"],
+            "default": "chunks"
+          },
+          "concurrency": { "type": "integer", "default": 4 },
+          "timeoutMs": { "type": "integer", "default": 10000 }
+        }
+      }
+    }
+  ]
+}
