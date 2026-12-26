@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "apify-mcp-docs-rag-chunker",
+  "title": "MCP Docs-to-RAG Clean Markdown & Semantic Chunker",
+  "description": "Zero-browser, zero-dependency Apify Actor & MCP tool that crawls public docs (URLs, sitemap.xml, RSS/Atom feeds, or raw HTML/Markdown), strips navigation/footer/script noise into clean Markdown preserving code blocks and heading hierarchies, and outputs structure-aware RAG chunks with breadcrumb headers, token estimates, overlap windows, and SHA-256 deduplication hashes.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
