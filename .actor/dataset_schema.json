@@ -1,0 +1,107 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "chunkId": {
+      "type": "string",
+      "description": "Deterministic 16-char chunk identifier derived from sourceUrl, chunkIndex, and contentHash."
+    },
+    "chunkIndex": {
+      "type": "integer",
+      "description": "Zero-based index of this chunk within its source page."
+    },
+    "totalChunks": {
+      "type": "integer",
+      "description": "Total number of chunks produced for the source page before cross-page deduplication."
+    },
+    "sourceUrl": {
+      "type": "string",
+      "description": "Canonical or fetched URL of the source documentation page."
+    },
+    "title": {
+      "type": "string",
+      "description": "Document title extracted from <title>, og:title, or first H1 heading."
+    },
+    "headingPath": {
+      "type": "array",
+      "description": "Ordered heading hierarchy stack leading to this chunk (e.g. ['Docs', 'Auth', 'OAuth'])."
+    },
+    "headingBreadcrumb": {
+      "type": "string",
+      "description": "Human-readable breadcrumb joined with ' > '."
+    },
+    "estimatedTokens": {
+      "type": "integer",
+      "description": "Heuristic token estimate covering prose, CJK characters, Markdown symbols, and code."
+    },
+    "wordCount": {
+      "type": "integer",
+      "description": "Whitespace-delimited word count of the chunk body."
+    },
+    "charRange": {
+      "type": "object",
+      "description": "Character offset range ({ start, end }) within the normalized page Markdown."
+    },
+    "hasCode": {
+      "type": "boolean",
+      "description": "True when the chunk contains at least one fenced code block."
+    },
+    "codeLanguages": {
+      "type": "array",
+      "description": "Unique fenced code block language tags present in this chunk."
+    },
+    "oversizedCodeBlock": {
+      "type": "boolean",
+      "description": "True when an intact preserved code block exceeded maxTokens."
+    },
+    "codeSplit": {
+      "type": "boolean",
+      "description": "True when a code block was line-split with re-fenced blocks (preserveCodeBlocks=false)."
+    },
+    "contentHash": {
+      "type": "string",
+      "description": "SHA-256 hex digest of whitespace-normalized chunk body for incremental vector DB sync & deduplication."
+    },
+    "content": {
+      "type": "string",
+      "description": "Clean Markdown chunk body without the breadcrumb metadata header."
+    },
+    "text": {
+      "type": "string",
+      "description": "Embedding-ready text (includes Source/Section breadcrumb header when includeBreadcrumbHeader=true)."
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "RAG Chunks Overview",
+      "transformation": {
+        "fields": [
+          "chunkId",
+          "sourceUrl",
+          "title",
+          "headingBreadcrumb",
+          "chunkIndex",
+          "estimatedTokens",
+          "hasCode",
+          "codeLanguages",
+          "contentHash",
+          "content"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "chunkId": { "label": "Chunk ID", "format": "text" },
+          "sourceUrl": { "label": "Source URL", "format": "link" },
+          "title": { "label": "Title", "format": "text" },
+          "headingBreadcrumb": { "label": "Section", "format": "text" },
+          "chunkIndex": { "label": "#", "format": "number" },
+          "estimatedTokens": { "label": "Tokens", "format": "number" },
+          "hasCode": { "label": "Code?", "format": "boolean" },
+          "codeLanguages": { "label": "Langs", "format": "array" },
+          "contentHash": { "label": "SHA-256", "format": "text" },
+          "content": { "label": "Markdown Chunk", "format": "text" }
+        }
+      }
+    }
+  }
+}
