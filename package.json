@@ -1,0 +1,35 @@
+{
+  "name": "apify-mcp-docs-rag-chunker",
+  "version": "1.0.0",
+  "description": "Zero-browser, zero-dependency Apify Actor & MCP tool that crawls public documentation sites (urls, sitemap.xml, RSS/Atom feeds, or raw HTML/Markdown), strips navigation/footer/script noise into high-fidelity Markdown preserving fenced code blocks and heading hierarchies, and outputs structure-aware RAG chunks with token estimates, overlap windows, breadcrumb headers, and SHA-256 deduplication hashes.",
+  "type": "module",
+  "license": "MIT",
+  "author": "AideaFuture",
+  "main": "src/main.mjs",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "local": "node src/main.mjs --local",
+    "test": "node --test test/docs-rag-chunker.test.mjs",
+    "check": "node --check src/ssrf-guard.mjs && node --check src/discovery.mjs && node --check src/html-to-markdown.mjs && node --check src/chunker.mjs && node --check src/pipeline.mjs && node --check src/main.mjs && node --check test/docs-rag-chunker.test.mjs"
+  },
+  "keywords": [
+    "apify",
+    "mcp",
+    "rag",
+    "chunking",
+    "markdown",
+    "sitemap",
+    "rss",
+    "atom",
+    "docs",
+    "llm",
+    "vector-db",
+    "langgraph",
+    "llamaindex",
+    "zero-dependency",
+    "ai-agent"
+  ]
+}
