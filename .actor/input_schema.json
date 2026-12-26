@@ -1,0 +1,165 @@
+{
+  "title": "MCP Docs-to-RAG Clean Markdown & Semantic Chunker Input",
+  "description": "Convert public documentation pages from URLs, sitemap.xml, RSS/Atom feeds, or inline HTML/Markdown into clean Markdown and structure-aware RAG chunks with breadcrumb metadata and SHA-256 incremental hashes.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Documentation Page URLs",
+      "type": "array",
+      "description": "Direct public HTTP/HTTPS documentation page URLs to fetch, clean, and chunk.",
+      "editor": "stringList",
+      "default": ["https://example.com"],
+      "prefill": ["https://example.com"]
+    },
+    "sitemapUrls": {
+      "title": "Sitemap XML URLs (optional)",
+      "type": "array",
+      "description": "One or more sitemap.xml URLs (supports nested <sitemapindex> up to maxSitemapDepth).",
+      "editor": "stringList",
+      "default": []
+    },
+    "feedUrls": {
+      "title": "RSS / Atom Feed URLs (optional)",
+      "type": "array",
+      "description": "One or more RSS 2.0 or Atom feed URLs to discover documentation/changelog posts.",
+      "editor": "stringList",
+      "default": []
+    },
+    "rawHtml": {
+      "title": "Inline HTML (optional)",
+      "type": "string",
+      "description": "Paste raw HTML to convert and chunk directly with zero outbound HTTP requests.",
+      "editor": "textarea",
+      "default": ""
+    },
+    "rawMarkdown": {
+      "title": "Inline Markdown (optional)",
+      "type": "string",
+      "description": "Paste raw Markdown to chunk directly with heading breadcrumbs and SHA-256 hashes.",
+      "editor": "textarea",
+      "default": ""
+    },
+    "baseUrl": {
+      "title": "Base URL for Inline Content (optional)",
+      "type": "string",
+      "description": "Used as sourceUrl and for resolving relative links when passing rawHtml or rawMarkdown.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "includePrefixes": {
+      "title": "Include URL / Path Prefixes",
+      "type": "array",
+      "description": "Keep only URLs matching at least one prefix (e.g. '/docs/' or 'https://docs.example.com/api/').",
+      "editor": "stringList",
+      "default": []
+    },
+    "excludePrefixes": {
+      "title": "Exclude URL / Path Prefixes",
+      "type": "array",
+      "description": "Skip URLs matching any prefix (e.g. '/blog/', '/changelog/').",
+      "editor": "stringList",
+      "default": []
+    },
+    "allowedDomains": {
+      "title": "Allowed Domains (optional)",
+      "type": "array",
+      "description": "Restrict discovered URLs to these hostnames (subdomains allowed).",
+      "editor": "stringList",
+      "default": []
+    },
+    "maxPages": {
+      "title": "Max Pages per Run",
+      "type": "integer",
+      "description": "Maximum number of deduplicated pages processed in a single run.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 200,
+      "default": 50,
+      "prefill": 50
+    },
+    "maxTokens": {
+      "title": "Max Tokens per Chunk",
+      "type": "integer",
+      "description": "Target maximum estimated tokens per semantic RAG chunk.",
+      "editor": "number",
+      "minimum": 64,
+      "maximum": 8192,
+      "default": 512,
+      "prefill": 512
+    },
+    "overlapTokens": {
+      "title": "Overlap Tokens",
+      "type": "integer",
+      "description": "Trailing token overlap carried into the next chunk within the same heading section.",
+      "editor": "number",
+      "minimum": 0,
+      "maximum": 2048,
+      "default": 64,
+      "prefill": 64
+    },
+    "preserveCodeBlocks": {
+      "title": "Preserve Code Blocks Intact",
+      "type": "boolean",
+      "description": "Never split fenced code blocks mid-snippet (emits oversizedCodeBlock: true if larger than maxTokens). Disable to line-split with re-fenced blocks.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "includeBreadcrumbHeader": {
+      "title": "Prepend Source & Section Breadcrumb Header",
+      "type": "boolean",
+      "description": "Prepend 'Source: <url>' and 'Section: H1 > H2 > H3' to each chunk's embedding text field.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "overlapAcrossHeadings": {
+      "title": "Allow Overlap Across Heading Changes",
+      "type": "boolean",
+      "description": "When disabled (default), overlap resets at heading boundaries to keep chunks semantically focused.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "deduplicateChunks": {
+      "title": "Cross-Page SHA-256 Deduplication",
+      "type": "boolean",
+      "description": "Drop exact duplicate chunks appearing across multiple pages using SHA-256 content hashes.",
+      "editor": "checkbox",
+      "default": true
+    },
+    "includeImages": {
+      "title": "Keep Image Markdown Links",
+      "type": "boolean",
+      "description": "Preserve ![alt](src) references inside converted Markdown.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "outputMode": {
+      "title": "Dataset Output Mode",
+      "type": "string",
+      "description": "'chunks' emits one flat RAG chunk per row for direct vector DB upsert; 'pages' emits one row per page with full Markdown and nested chunks[].",
+      "editor": "select",
+      "enum": ["chunks", "pages"],
+      "default": "chunks"
+    },
+    "concurrency": {
+      "title": "Fetch Concurrency",
+      "type": "integer",
+      "description": "Maximum simultaneous outbound HTTP fetches.",
+      "editor": "number",
+      "minimum": 1,
+      "maximum": 12,
+      "default": 4,
+      "prefill": 4
+    },
+    "timeoutMs": {
+      "title": "Request Timeout (ms)",
+      "type": "integer",
+      "description": "Per-page HTTP timeout in milliseconds.",
+      "editor": "number",
+      "minimum": 1000,
+      "maximum": 25000,
+      "default": 10000,
+      "prefill": 10000
+    }
+  }
+}
